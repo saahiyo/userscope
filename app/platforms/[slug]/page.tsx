@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const title = `Free ${platform.name} Username Search & Profile Lookup`;
-  const description = `Free ${platform.name} username search and OSINT lookup. Verify public accounts and trace digital footprints across ${PLATFORM_COUNT}+ platforms — no login.`;
+  const description = `Check ${platform.name} usernames with UserScope — free OSINT profile lookup on ${platform.domain}. Trace digital footprints across ${PLATFORM_COUNT}+ platforms with zero login.`;
   const ogImageUrl = `${siteUrl}/platforms/${platform.slug}/opengraph-image`;
 
   return {
@@ -233,7 +233,7 @@ export default function PlatformPage({ params }: PageProps) {
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-apple-label">
-                  Check Usernames on {platform.name}
+                  UserScope: Check Usernames on {platform.name}
                 </h1>
                 <span
                   className={`text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full border ${

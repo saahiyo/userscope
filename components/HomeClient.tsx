@@ -316,8 +316,11 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
               <span>{platformCount} Monitored Platforms</span>
             </div>
             <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-apple-label leading-[1.15] drop-shadow-sm">
-              Search Usernames Across Public Platforms
+              UserScope
             </h1>
+            <p className="text-sm sm:text-lg md:text-xl font-semibold tracking-tight text-apple-label/90 leading-snug">
+              Free username search across {platformCount} public platforms
+            </p>
             <p className="text-xs sm:text-sm md:text-base text-apple-label-secondary dark:text-neutral-300 max-w-lg mx-auto leading-relaxed">
               Stream real-time profile hits across {scanRuleCount} endpoint rules. 100% free with zero sign-up.
             </p>

@@ -9,6 +9,7 @@ export async function GET() {
 > Search usernames across ${PLATFORM_COUNT} listed public platforms. Full scans process ${SCAN_RULE_COUNT} endpoint rules and stream results to your browser.
 
 **Live Application**: [https://userscope.space](https://userscope.space)  
+**About**: [https://userscope.space/about](https://userscope.space/about)  
 **Source Code**: [https://github.com/saahiyo/userscope](https://github.com/saahiyo/userscope)  
 **License**: MIT  
 
@@ -16,7 +17,7 @@ export async function GET() {
 
 ## Overview
 
-UserScope helps security researchers, developers, and account owners check public username presence across the listed platform directory.
+UserScope (userscope.space) helps security researchers, developers, and account owners check public username presence across the listed platform directory. It is not Microsoft Graph’s userScope API resource.
 
 Unlike traditional OSINT tools that run solely in terminal shells or gate search results behind credit subscriptions, UserScope provides:
 - **Live Results**: Server-Sent Events (SSE) stream scan results to your browser as checks complete.

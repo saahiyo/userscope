@@ -591,6 +591,135 @@ For future account creation, adopt **Identity Compartmentalization**:
 * **Exploratory / Anonymous Persona**: Unique, randomly generated handles used once per service and never linked to your personal IP or email.
 `,
   },
+  {
+    slug: 'userscope-vs-sherlock-whatsmyname',
+    title: 'UserScope vs Sherlock vs WhatsMyName: Which Username OSINT Tool Should You Use?',
+    metaTitle: 'UserScope vs Sherlock vs WhatsMyName | Username OSINT Comparison',
+    description:
+      'Compare UserScope, Sherlock, and WhatsMyName for username OSINT: install requirements, platform coverage, streaming UI, privacy, and when each tool wins.',
+    category: 'Tutorial',
+    readingTime: '7 min read',
+    publishedAt: '2026-11-28',
+    updatedAt: '2026-11-28',
+    author: {
+      name: 'UserScope Security Research Team',
+      role: 'OSINT & Threat Intelligence Lab',
+    },
+    tags: [
+      'UserScope',
+      'Sherlock',
+      'WhatsMyName',
+      'OSINT comparison',
+      'username search',
+      'sherlock alternative',
+    ],
+    tableOfContents: [
+      { id: 'quick-verdict', title: 'Quick Verdict' },
+      { id: 'side-by-side', title: 'Side-by-Side Comparison' },
+      { id: 'userscope', title: 'UserScope (userscope.space)' },
+      { id: 'sherlock', title: 'Sherlock Project' },
+      { id: 'whatsmyname', title: 'WhatsMyName' },
+      { id: 'when-to-use-each', title: 'When to Use Each Tool' },
+      { id: 'faqs', title: 'Frequently Asked Questions' },
+    ],
+    faqs: [
+      {
+        question: 'Is UserScope a Sherlock alternative?',
+        answer:
+          'Yes for browser-based username checks. UserScope covers hundreds of public platforms with live streaming and export, without installing Python. Sherlock remains stronger for scripted CLI automation and local air-gapped workflows.',
+      },
+      {
+        question: 'Does UserScope replace WhatsMyName?',
+        answer:
+          'UserScope uses similar public-endpoint checking ideas and provides a hosted UI with graphs and exports. WhatsMyName remains valuable as a community dataset and research reference for site signatures.',
+      },
+      {
+        question: 'Which tool is best for beginners?',
+        answer:
+          'UserScope at userscope.space is usually easiest: open the site, enter a username, and watch results stream — no terminal or dependencies.',
+      },
+    ],
+    content: `
+### Quick Verdict {#quick-verdict}
+
+- Choose **[UserScope](/)** when you want a free browser UI, live streaming results, visual graphs/timelines, and JSON/CSV export with zero install.
+- Choose **Sherlock** when you need a scriptable CLI in a Python environment or offline automation pipelines.
+- Choose **WhatsMyName** when you need a community-maintained dataset of site check rules or want to build your own checker on top of that data.
+
+UserScope is the product at **userscope.space** — not Microsoft Graph’s \`userScope\` API type, and not unrelated academic papers that share the name.
+
+---
+
+### Side-by-Side Comparison {#side-by-side}
+
+| Factor | UserScope | Sherlock | WhatsMyName |
+| :--- | :--- | :--- | :--- |
+| **Interface** | Web UI at userscope.space | Python CLI | Dataset + community tools / web ports |
+| **Install** | None (browser) | Python + deps | Depends on client |
+| **Results** | Live SSE stream + graph/timeline | Terminal output | Varies by client |
+| **Export** | JSON & CSV | Text / custom scripting | Varies |
+| **Best fit** | Fast visual OSINT & availability audits | Automation & scripting | Signature research & custom builds |
+
+---
+
+### UserScope (userscope.space) {#userscope}
+
+[UserScope](/about) is an open-source username reconnaissance app. You enter a handle; the server checks public profile endpoints across the [platform directory](/platforms) and streams hits to the browser.
+
+**Strengths**
+- Zero sign-up, zero install
+- Real-time Server-Sent Events (SSE)
+- Masonry, relationship graph, and timeline views
+- One-click forensic export
+- Individual [platform pages](/platforms/github) for focused checks
+
+**Trade-offs**
+- Requires network access to the hosted app (or self-hosting)
+- Coverage depends on the listed directory and scan rules, not every niche forum on the internet
+
+---
+
+### Sherlock Project {#sherlock}
+
+Sherlock is a widely known open-source CLI that probes many sites from your machine.
+
+**Strengths**
+- Mature CLI workflow for analysts who live in the terminal
+- Easy to wrap in scripts and CI jobs
+- Runs fully under your control locally
+
+**Trade-offs**
+- Python environment setup and maintenance
+- Home/office IPs can get rate-limited faster
+- No built-in visual graph/timeline UI
+
+---
+
+### WhatsMyName {#whatsmyname}
+
+WhatsMyName is best known as a community dataset of username-check rules used by multiple tools and demos.
+
+**Strengths**
+- Transparent, community-driven site signatures
+- Useful reference when building or validating checkers
+- Multiple front-ends exist on top of the data
+
+**Trade-offs**
+- The dataset alone is not a full investigation UI
+- Experience depends heavily on which client you run
+
+---
+
+### When to Use Each Tool {#when-to-use-each}
+
+1. **Brand / handle availability audit in under a minute** → start with [UserScope](/).
+2. **Batch hundreds of aliases in a script overnight** → Sherlock (or a custom pipeline).
+3. **Researching how a site should be detected** → WhatsMyName signatures + manual verification.
+4. **Teaching OSINT without installing tools** → UserScope’s browser workflow.
+
+For a broader tool landscape, see [Top OSINT tools for reconnaissance](/guides/top-osint-tools-for-reconnaissance).
+`,
+  },
 ];
 
 export function getAllGuides(): Guide[] {

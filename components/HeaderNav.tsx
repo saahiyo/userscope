@@ -74,6 +74,13 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
 
         {/* Center / Right Controls: Directory, Guides, Engine Status & Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <Link
+            href="/about"
+            className="hidden sm:inline-flex px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-apple-well/80 hover:bg-apple-chip text-[11px] sm:text-xs font-medium text-apple-label-secondary hover:text-apple-label border border-apple-border transition-all shadow-apple-sm items-center gap-1 active:scale-95"
+          >
+            <span>About</span>
+          </Link>
+
           {/* Guides Link */}
           <Link
             href="/guides"

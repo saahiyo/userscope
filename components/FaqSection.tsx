@@ -16,8 +16,12 @@ export const FaqSection: React.FC<{ platformCount: number }> = ({ platformCount 
   const faqs: FaqItem[] = [
     {
       question: 'What is UserScope and what is it used for?',
+      answer: `UserScope (userscope.space) is a free, open-source OSINT tool for checking usernames across ${platformCount} listed public platforms. It streams live profile hits in the browser with zero sign-up.`,
+    },
+    {
+      question: 'Is UserScope the same as Microsoft Graph userScope or the IEEE UserScope paper?',
       answer:
-        `UserScope is an open-source intelligence platform for checking usernames across ${platformCount} listed public platforms.`,
+        'No. UserScope at userscope.space is an independent open-source username search and digital footprint tool. It is not Microsoft Graph’s userScope API resource and is not related to academic papers that reuse the same name.',
     },
     {
       question: 'How does real-time Server-Sent Events (SSE) scanning work?',
@@ -38,6 +42,10 @@ export const FaqSection: React.FC<{ platformCount: number }> = ({ platformCount 
       question: 'Can I export the gathered reconnaissance intelligence?',
       answer:
         'Yes. With one click, you can export all discovered profiles, verified URLs, avatar links, and metadata into standardized JSON or a spreadsheet-compatible CSV file.',
+    },
+    {
+      question: 'How is UserScope different from Sherlock or WhatsMyName?',
+      answer: `UserScope runs in the browser with live SSE streaming, visual graphs/timelines, and ${platformCount} listed platforms — no Python install required. Sherlock and WhatsMyName are primarily CLI or dataset-driven tools that run locally.`,
     },
   ];
 

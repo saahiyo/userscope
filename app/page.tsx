@@ -14,7 +14,15 @@ export default function Home() {
         name: 'What is UserScope and what is it used for?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `UserScope is an open-source intelligence platform for checking usernames across ${PLATFORM_COUNT} listed public platforms.`,
+          text: `UserScope (userscope.space) is a free, open-source OSINT tool for checking usernames across ${PLATFORM_COUNT} listed public platforms. It streams live profile hits in the browser with zero sign-up.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is UserScope the same as Microsoft Graph userScope or the IEEE UserScope paper?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. UserScope at userscope.space is an independent open-source username search and digital footprint tool. It is not Microsoft Graph’s userScope API resource and is not related to academic papers that reuse the same name.',
         },
       },
       {
@@ -47,6 +55,14 @@ export default function Home() {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'Yes. With one click, you can export all discovered profiles, verified URLs, avatar links, and metadata into standardized JSON or a spreadsheet-compatible CSV file.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How is UserScope different from Sherlock or WhatsMyName?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `UserScope runs in the browser with live SSE streaming, visual graphs/timelines, and ${PLATFORM_COUNT} listed platforms — no Python install required. Sherlock and WhatsMyName are primarily CLI or dataset-driven tools that run locally.`,
         },
       },
     ],

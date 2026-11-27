@@ -11,6 +11,8 @@ UserScope helps security researchers, developers, and account owners check publi
 ## Documentation & Resources
 
 - [UserScope Web Application](https://userscope.space/): Real-time OSINT username search across 653 public platforms.
+- [About UserScope](https://userscope.space/about): What UserScope is (and is not) — userscope.space vs Microsoft Graph userScope.
+- [UserScope vs Sherlock vs WhatsMyName](https://userscope.space/guides/userscope-vs-sherlock-whatsmyname): Comparison guide for username OSINT tools.
 - [Public Platform Directory](https://userscope.space/platforms): Complete searchable directory of all 653 supported public platforms and endpoints.
 - [OSINT & Reconnaissance Guides](https://userscope.space/guides): In-depth tutorials on username enumeration, handle availability, and footprint audits.
 - [How to Check Username Availability Across Platforms](https://userscope.space/guides/check-username-availability-across-platforms): Guide on claiming and verifying digital handles across 650+ platforms.
