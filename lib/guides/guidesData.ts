@@ -30,19 +30,28 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: 'check-username-availability-across-platforms',
-    title: 'How to Check Username Availability Across 650+ Platforms in Real Time',
-    metaTitle: 'How to Check Username Availability Across 650+ Platforms | UserScope Guide',
-    description: 'Learn how to claim, verify, and monitor digital handles across developer ecosystems, social networks, and gaming platforms without getting blocked.',
+    title: 'How to Check If a Username Is Taken on Multiple Sites (650+ Platforms)',
+    metaTitle: 'How to Check If a Username Is Taken on Multiple Sites | UserScope',
+    description:
+      'How to check username availability across social media and 650+ platforms in one scan. See which handles are taken, which are free, and how to claim a consistent brand with UserScope.',
     category: 'Tutorial',
-    readingTime: '6 min read',
+    readingTime: '7 min read',
     publishedAt: '2026-11-01',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-28',
     author: {
       name: 'UserScope Security Research Team',
       role: 'OSINT & Threat Intelligence Lab',
     },
-    tags: ['Username Availability', 'Brand Protection', 'OSINT', 'Handle Claiming', 'Footprint Audit'],
+    tags: [
+      'check username availability',
+      'username taken multiple sites',
+      'Username Availability',
+      'Brand Protection',
+      'OSINT',
+      'Handle Claiming',
+    ],
     tableOfContents: [
+      { id: 'quick-answer', title: 'Quick Answer: Check Username Availability Across Sites' },
       { id: 'why-handle-consistency-matters', title: 'Why Consistent Handles Matter for Identity & Branding' },
       { id: 'manual-vs-automated-enumeration', title: 'Manual Search vs. Automated Multi-Threaded Scanning' },
       { id: 'how-availability-checks-work', title: 'How Multi-Platform Availability Checks Work Under the Hood' },
@@ -52,6 +61,16 @@ export const GUIDES: Guide[] = [
       { id: 'faqs', title: 'Frequently Asked Questions' },
     ],
     faqs: [
+      {
+        question: 'How do I check if a username is taken on multiple sites at once?',
+        answer:
+          'Use a multi-platform checker like UserScope: enter one handle, run a live scan across 650+ listed public platforms, and review which profiles return Found vs Available/Unclaimed. Always open Found links to verify manually.',
+      },
+      {
+        question: 'How can I check username availability across social media without signing up?',
+        answer:
+          'UserScope runs in the browser with zero sign-up. It checks public profile endpoints for platforms like X, Reddit, Instagram, Discord, and GitHub, then streams results as checks complete.',
+      },
       {
         question: 'Why should I register my handle on platforms I do not actively use?',
         answer: 'Registering your personal or brand handle proactively prevents brand impersonation, squatting, and phishing attacks before malicious actors can claim your identity.',
@@ -70,6 +89,20 @@ export const GUIDES: Guide[] = [
       },
     ],
     content: `
+### Quick Answer: Check Username Availability Across Sites {#quick-answer}
+
+Want to **check if a username is taken on multiple sites** without opening dozens of signup forms?
+
+1. Open [UserScope](/) (free, no account).
+2. Enter the exact handle you want (no leading \`@\`).
+3. Run the scan and watch live results: **Found / Claimed** vs **Available / Unclaimed**.
+4. Prioritize securing [GitHub](/platforms/github), [X](/platforms/x), [Instagram](/platforms/instagram), [Reddit](/platforms/reddit), and [Discord](/platforms/discord) first.
+5. Export JSON/CSV if you need a brand-protection record.
+
+That is the fastest way to **check username availability across social media** and hundreds of other public platforms in one pass.
+
+---
+
 ### Why Consistent Handles Matter for Identity & Branding {#why-handle-consistency-matters}
 
 When launching a new software product, open-source project, or personal brand, claiming a consistent handle across developer registries, social media, and communication networks is foundational.
@@ -229,19 +262,28 @@ UserScope facilitates this ethical workflow by organizing checks strictly agains
   },
   {
     slug: 'find-social-media-profiles-by-username',
-    title: "How to Find Someone's Public Social Media Footprint by Username",
-    metaTitle: "Find Social Media Profiles by Username | OSINT Methodology Guide",
-    description: "A practical guide to tracing public aliases across social networks, code repositories, forums, and creator platforms using ethical OSINT techniques.",
+    title: "How to Find Someone's Social Media by Username (Ethical OSINT)",
+    metaTitle: "How to Find Someone's Social Media by Username | Free OSINT Guide",
+    description:
+      "How to find someone's social media by username using free public OSINT checks. Search accounts across platforms, verify matches, and avoid false positives with UserScope.",
     category: 'OSINT',
     readingTime: '8 min read',
     publishedAt: '2026-11-03',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-28',
     author: {
       name: 'UserScope Security Research Team',
       role: 'OSINT & Threat Intelligence Lab',
     },
-    tags: ['Social Media OSINT', 'Digital Footprint', 'Handle Investigation', 'People Search', 'Ethics'],
+    tags: [
+      'find social media by username',
+      'search social media by username',
+      'Social Media OSINT',
+      'Digital Footprint',
+      'Handle Investigation',
+      'Ethics',
+    ],
     tableOfContents: [
+      { id: 'quick-start', title: "Quick Start: Find Social Media Accounts by Username" },
       { id: 'psychology-of-handle-reuse', title: 'The Psychology of Handle Reuse Across the Internet' },
       { id: 'the-osint-pivot-method', title: 'The OSINT Pivot Method: Connecting the Dots' },
       { id: 'analyzing-cross-platform-evidence', title: 'Analyzing Cross-Platform Forensic Evidence' },
@@ -251,6 +293,16 @@ UserScope facilitates this ethical workflow by organizing checks strictly agains
       { id: 'faqs', title: 'Frequently Asked Questions' },
     ],
     faqs: [
+      {
+        question: "How do I find someone's social media by username for free?",
+        answer:
+          'Enter the exact public handle into UserScope, run a multi-platform scan, open each Found profile, and confirm matches using avatars, bios, links, and activity — never treat a single identical username as proof of identity.',
+      },
+      {
+        question: 'Can I search all social media by username without installing tools?',
+        answer:
+          'Yes. UserScope runs in the browser with no install and checks public endpoints across its platform directory, including social networks like X, Reddit, Instagram, and Discord.',
+      },
       {
         question: 'Is it legal to search someone’s public social media profiles using OSINT tools?',
         answer: 'Yes, searching publicly available profile pages and endpoints that require no credentials or bypassing of access controls is legal in most jurisdictions. However, the data must only be used in compliance with privacy laws and platform terms.',
@@ -265,6 +317,20 @@ UserScope facilitates this ethical workflow by organizing checks strictly agains
       },
     ],
     content: `
+### Quick Start: Find Social Media Accounts by Username {#quick-start}
+
+If your goal is to **find someone's social media by username**, start with public data only:
+
+1. Open [UserScope](/) and enter the exact handle.
+2. Run a full scan (or start with [X](/platforms/x), [Instagram](/platforms/instagram), [Reddit](/platforms/reddit), and [Discord](/platforms/discord)).
+3. Open every **Found** result and compare avatars, bios, linked URLs, and posting style.
+4. Treat identical usernames as **leads**, not identity proof — especially for short or common handles.
+5. Export JSON/CSV if you need case notes for an authorized investigation or your own footprint audit.
+
+This is the practical way to **search social media by username free** without installing CLI tools.
+
+---
+
 ### The Psychology of Handle Reuse Across the Internet {#psychology-of-handle-reuse}
 
 Human memory and digital habits lead the vast majority of Internet users to reuse a small set of preferred handles across multiple online services. A handle chosen for gaming at age 14 often persists into college forums, open-source repositories, and developer registries.
@@ -593,12 +659,12 @@ For future account creation, adopt **Identity Compartmentalization**:
   },
   {
     slug: 'userscope-vs-sherlock-whatsmyname',
-    title: 'UserScope vs Sherlock vs WhatsMyName: Which Username OSINT Tool Should You Use?',
-    metaTitle: 'UserScope vs Sherlock vs WhatsMyName | Username OSINT Comparison',
+    title: 'WhatsMyName Alternative & Sherlock Alternative Online: UserScope vs CLI Tools',
+    metaTitle: 'WhatsMyName Alternative & Sherlock Alternative Online | UserScope vs Maigret',
     description:
-      'Compare UserScope, Sherlock, and WhatsMyName for username OSINT: install requirements, platform coverage, streaming UI, privacy, and when each tool wins.',
+      'Looking for a WhatsMyName alternative or Sherlock alternative online? Compare UserScope, Sherlock, WhatsMyName, and Maigret — free browser OSINT vs Python CLI username search.',
     category: 'Tutorial',
-    readingTime: '7 min read',
+    readingTime: '8 min read',
     publishedAt: '2026-11-28',
     updatedAt: '2026-11-28',
     author: {
@@ -606,27 +672,39 @@ For future account creation, adopt **Identity Compartmentalization**:
       role: 'OSINT & Threat Intelligence Lab',
     },
     tags: [
+      'whatsmyname alternative',
+      'sherlock alternative online',
+      'maigret alternative',
       'UserScope',
       'Sherlock',
       'WhatsMyName',
       'OSINT comparison',
-      'username search',
-      'sherlock alternative',
     ],
     tableOfContents: [
-      { id: 'quick-verdict', title: 'Quick Verdict' },
+      { id: 'quick-verdict', title: 'Quick Verdict: Best Alternative for Most People' },
       { id: 'side-by-side', title: 'Side-by-Side Comparison' },
       { id: 'userscope', title: 'UserScope (userscope.space)' },
       { id: 'sherlock', title: 'Sherlock Project' },
       { id: 'whatsmyname', title: 'WhatsMyName' },
+      { id: 'maigret', title: 'Maigret' },
       { id: 'when-to-use-each', title: 'When to Use Each Tool' },
       { id: 'faqs', title: 'Frequently Asked Questions' },
     ],
     faqs: [
       {
-        question: 'Is UserScope a Sherlock alternative?',
+        question: 'What is the best WhatsMyName alternative with a web UI?',
         answer:
-          'Yes for browser-based username checks. UserScope covers hundreds of public platforms with live streaming and export, without installing Python. Sherlock remains stronger for scripted CLI automation and local air-gapped workflows.',
+          'UserScope is a strong WhatsMyName alternative if you want a hosted browser UI, live streaming results, graphs/timelines, and JSON/CSV export without building your own client on top of the WhatsMyName dataset.',
+      },
+      {
+        question: 'Is UserScope a Sherlock alternative online?',
+        answer:
+          'Yes for browser-based username checks. UserScope is a Sherlock alternative online that needs no Python install. Sherlock remains better for scripted CLI automation and fully local/air-gapped workflows.',
+      },
+      {
+        question: 'What is a good Maigret alternative for beginners?',
+        answer:
+          'Maigret is powerful but CLI-heavy. UserScope is an easier Maigret alternative for quick visual scans; Maigret still wins when you need deep recursive metadata parsing across thousands of niche sites.',
       },
       {
         question: 'Does UserScope replace WhatsMyName?',
@@ -640,11 +718,14 @@ For future account creation, adopt **Identity Compartmentalization**:
       },
     ],
     content: `
-### Quick Verdict {#quick-verdict}
+### Quick Verdict: Best Alternative for Most People {#quick-verdict}
+
+Searching for a **WhatsMyName alternative**, **Sherlock alternative online**, or **Maigret alternative**?
 
 - Choose **[UserScope](/)** when you want a free browser UI, live streaming results, visual graphs/timelines, and JSON/CSV export with zero install.
 - Choose **Sherlock** when you need a scriptable CLI in a Python environment or offline automation pipelines.
 - Choose **WhatsMyName** when you need a community-maintained dataset of site check rules or want to build your own checker on top of that data.
+- Choose **Maigret** when you need deep recursive parsing across a very large site list and are comfortable with CLI tooling.
 
 UserScope is the product at **userscope.space** — not Microsoft Graph’s \`userScope\` API type, and not unrelated academic papers that share the name.
 
@@ -652,19 +733,21 @@ UserScope is the product at **userscope.space** — not Microsoft Graph’s \`us
 
 ### Side-by-Side Comparison {#side-by-side}
 
-| Factor | UserScope | Sherlock | WhatsMyName |
-| :--- | :--- | :--- | :--- |
-| **Interface** | Web UI at userscope.space | Python CLI | Dataset + community tools / web ports |
-| **Install** | None (browser) | Python + deps | Depends on client |
-| **Results** | Live SSE stream + graph/timeline | Terminal output | Varies by client |
-| **Export** | JSON & CSV | Text / custom scripting | Varies |
-| **Best fit** | Fast visual OSINT & availability audits | Automation & scripting | Signature research & custom builds |
+| Factor | UserScope | Sherlock | WhatsMyName | Maigret |
+| :--- | :--- | :--- | :--- | :--- |
+| **Interface** | Web UI at userscope.space | Python CLI | Dataset + community clients | Python CLI |
+| **Install** | None (browser) | Python + deps | Depends on client | Python + deps |
+| **Results** | Live SSE stream + graph/timeline | Terminal output | Varies by client | Rich CLI reports / parsing |
+| **Export** | JSON & CSV | Text / scripting | Varies | Reports / JSON-oriented workflows |
+| **Best fit** | Fast visual OSINT & availability audits | Automation & scripting | Signature research | Deep metadata extraction |
 
 ---
 
 ### UserScope (userscope.space) {#userscope}
 
-[UserScope](/about) is an open-source username reconnaissance app. You enter a handle; the server checks public profile endpoints across the [platform directory](/platforms) and streams hits to the browser.
+[UserScope](/about) is an open-source username reconnaissance app — a practical **Sherlock alternative online** and **WhatsMyName alternative** for people who want results in the browser.
+
+You enter a handle; the server checks public profile endpoints across the [platform directory](/platforms) and streams hits to the browser.
 
 **Strengths**
 - Zero sign-up, zero install
@@ -677,11 +760,13 @@ UserScope is the product at **userscope.space** — not Microsoft Graph’s \`us
 - Requires network access to the hosted app (or self-hosting)
 - Coverage depends on the listed directory and scan rules, not every niche forum on the internet
 
+Try it: [userscope.space](/)
+
 ---
 
 ### Sherlock Project {#sherlock}
 
-Sherlock is a widely known open-source CLI that probes many sites from your machine.
+Sherlock is a widely known open-source CLI that probes many sites from your machine. People often look for a **free Sherlock alternative** because of install friction and IP rate limits.
 
 **Strengths**
 - Mature CLI workflow for analysts who live in the terminal
@@ -693,11 +778,13 @@ Sherlock is a widely known open-source CLI that probes many sites from your mach
 - Home/office IPs can get rate-limited faster
 - No built-in visual graph/timeline UI
 
+If you only need a quick visual pass, [UserScope](/) covers that workflow without the CLI setup.
+
 ---
 
 ### WhatsMyName {#whatsmyname}
 
-WhatsMyName is best known as a community dataset of username-check rules used by multiple tools and demos.
+WhatsMyName is best known as a community dataset of username-check rules used by multiple tools and demos. A **WhatsMyName alternative** usually means “I want the checker experience, not just the JSON rules.”
 
 **Strengths**
 - Transparent, community-driven site signatures
@@ -708,6 +795,23 @@ WhatsMyName is best known as a community dataset of username-check rules used by
 - The dataset alone is not a full investigation UI
 - Experience depends heavily on which client you run
 
+UserScope provides that UI layer with streaming results and export.
+
+---
+
+### Maigret {#maigret}
+
+Maigret is an advanced Python OSINT username tool focused on broad site coverage and recursive metadata extraction. A **Maigret alternative** for beginners is often a browser tool; for experts, Maigret remains hard to beat on depth.
+
+**Strengths**
+- Very large site coverage relative to many CLIs
+- Extracts richer profile metadata where supported
+- Strong fit for deep investigations
+
+**Trade-offs**
+- Longer scans and more false positives on niche sites
+- Requires local setup and comfort with terminal workflows
+
 ---
 
 ### When to Use Each Tool {#when-to-use-each}
@@ -715,9 +819,13 @@ WhatsMyName is best known as a community dataset of username-check rules used by
 1. **Brand / handle availability audit in under a minute** → start with [UserScope](/).
 2. **Batch hundreds of aliases in a script overnight** → Sherlock (or a custom pipeline).
 3. **Researching how a site should be detected** → WhatsMyName signatures + manual verification.
-4. **Teaching OSINT without installing tools** → UserScope’s browser workflow.
+4. **Deep recursive parsing across thousands of sites** → Maigret.
+5. **Teaching OSINT without installing tools** → UserScope’s browser workflow.
 
-For a broader tool landscape, see [Top OSINT tools for reconnaissance](/guides/top-osint-tools-for-reconnaissance).
+Related guides:
+- [How to check if a username is taken on multiple sites](/guides/check-username-availability-across-platforms)
+- [How to find someone's social media by username](/guides/find-social-media-profiles-by-username)
+- [Top OSINT tools for reconnaissance](/guides/top-osint-tools-for-reconnaissance)
 `,
   },
 ];

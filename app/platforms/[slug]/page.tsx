@@ -14,6 +14,7 @@ import {
   SCAN_RULE_COUNT,
 } from '@/lib/osint/platformDirectory';
 import { getUsernameRules } from '@/lib/osint/usernameRules';
+import { getPlatformSeoEnrichment } from '@/lib/osint/platformSeoEnrichment';
 import {
   ChevronRight,
   ExternalLink,
@@ -53,8 +54,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `Free ${platform.name} Username Search & Profile Lookup`;
-  const description = `Check ${platform.name} usernames with UserScope — free OSINT profile lookup on ${platform.domain}. Trace digital footprints across ${PLATFORM_COUNT}+ platforms with zero login.`;
+  const enrichment = getPlatformSeoEnrichment(platform.slug);
+  const title =
+    enrichment?.title || `Free ${platform.name} Username Search & Profile Lookup`;
+  const description =
+    enrichment?.description ||
+    `Check ${platform.name} usernames with UserScope — free OSINT profile lookup on ${platform.domain}. Trace digital footprints across ${PLATFORM_COUNT}+ platforms with zero login.`;
   const ogImageUrl = `${siteUrl}/platforms/${platform.slug}/opengraph-image`;
 
   return {
@@ -101,6 +106,7 @@ export default function PlatformPage({ params }: PageProps) {
   const related = getRelatedPlatforms(platform, 4);
   const categoryInfo = CATEGORIES[platform.categoryKey];
   const rules = getUsernameRules(platform);
+  const enrichment = getPlatformSeoEnrichment(platform.slug);
 
   const faqs = [
     {
@@ -127,6 +133,7 @@ export default function PlatformPage({ params }: PageProps) {
       q: `What does it mean if a handle on ${platform.name} returns 404?`,
       a: `A 404 status indicates that the handle is currently unregistered or unallocated on ${platform.name}. It may be open for brand registration or was previously deactivated by the platform.`,
     },
+    ...(enrichment?.extraFaqs || []),
   ];
 
   const jsonLd = {
@@ -233,7 +240,7 @@ export default function PlatformPage({ params }: PageProps) {
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-apple-label">
-                  UserScope: Check Usernames on {platform.name}
+                  {enrichment?.h1 || `UserScope: Check Usernames on ${platform.name}`}
                 </h1>
                 <span
                   className={`text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full border ${
@@ -281,6 +288,38 @@ export default function PlatformPage({ params }: PageProps) {
           platformCount={PLATFORM_COUNT}
           scanRuleCount={SCAN_RULE_COUNT}
         />
+
+        {enrichment && (
+          <section className="apple-card rounded-[18px] p-4 sm:p-5 border border-apple-border space-y-3">
+            <h2 className="text-base sm:text-lg font-bold text-apple-label tracking-tight">
+              About this {platform.name} username lookup
+            </h2>
+            <p className="text-xs sm:text-sm text-apple-label-secondary leading-relaxed">
+              {enrichment.intro}
+            </p>
+            <ul className="space-y-2 text-xs text-apple-label-secondary list-disc list-inside">
+              {enrichment.whyItMatters.map((point) => (
+                <li key={point} className="leading-relaxed">
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-apple-label-tertiary leading-relaxed pt-1">
+              Related guides:{' '}
+              <Link href="/guides/find-social-media-profiles-by-username" className="text-apple-blue hover:underline">
+                find social media by username
+              </Link>
+              {' · '}
+              <Link href="/guides/check-username-availability-across-platforms" className="text-apple-blue hover:underline">
+                check username availability
+              </Link>
+              {' · '}
+              <Link href="/guides/userscope-vs-sherlock-whatsmyname" className="text-apple-blue hover:underline">
+                WhatsMyName / Sherlock alternative
+              </Link>
+            </p>
+          </section>
+        )}
 
         {/* Username Constraints & Guidelines Section */}
         <section className="space-y-4">

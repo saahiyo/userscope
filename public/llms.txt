@@ -12,12 +12,17 @@ UserScope helps security researchers, developers, and account owners check publi
 
 - [UserScope Web Application](https://userscope.space/): Real-time OSINT username search across 653 public platforms.
 - [About UserScope](https://userscope.space/about): What UserScope is (and is not) — userscope.space vs Microsoft Graph userScope.
-- [UserScope vs Sherlock vs WhatsMyName](https://userscope.space/guides/userscope-vs-sherlock-whatsmyname): Comparison guide for username OSINT tools.
+- [WhatsMyName Alternative & Sherlock Alternative Online](https://userscope.space/guides/userscope-vs-sherlock-whatsmyname): UserScope vs Sherlock, WhatsMyName, and Maigret.
 - [Public Platform Directory](https://userscope.space/platforms): Complete searchable directory of all 653 supported public platforms and endpoints.
 - [OSINT & Reconnaissance Guides](https://userscope.space/guides): In-depth tutorials on username enumeration, handle availability, and footprint audits.
-- [How to Check Username Availability Across Platforms](https://userscope.space/guides/check-username-availability-across-platforms): Guide on claiming and verifying digital handles across 650+ platforms.
+- [How to Check If a Username Is Taken on Multiple Sites](https://userscope.space/guides/check-username-availability-across-platforms): Check username availability across social media and 650+ platforms.
 - [What is Username Enumeration?](https://userscope.space/guides/what-is-username-enumeration): Technical primer on response timing, status codes, and application defense.
-- [Find Social Media Profiles by Username](https://userscope.space/guides/find-social-media-profiles-by-username): Practical OSINT methodology for tracing public footprints.
+- [How to Find Someone's Social Media by Username](https://userscope.space/guides/find-social-media-profiles-by-username): Free ethical OSINT guide for searching accounts by handle.
+- [GitHub Username Lookup](https://userscope.space/platforms/github): Free GitHub OSINT profile check.
+- [Discord Username Lookup](https://userscope.space/platforms/discord): Free Discord handle OSINT check.
+- [Reddit Username Search Tool](https://userscope.space/platforms/reddit): Free Reddit profile presence check.
+- [Instagram Username Lookup](https://userscope.space/platforms/instagram): Free Instagram handle check.
+- [X Username Lookup](https://userscope.space/platforms/x): Free X (Twitter) handle check.
 - [What is OSINT?](https://userscope.space/guides/what-is-osint-guide): Foundations of Open Source Intelligence, intelligence cycles, and ethics.
 - [Top OSINT Tools for Researchers](https://userscope.space/guides/top-osint-tools-for-reconnaissance): Comparison of leading intelligence and reconnaissance tools.
 - [Protect Your Digital Footprint](https://userscope.space/guides/protect-digital-identity-footprint): Guide on auditing personal exposure and removing legacy accounts.
