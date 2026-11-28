@@ -23,6 +23,13 @@ UserScope helps security researchers, developers, and account owners check publi
 - [Reddit Username Search Tool](https://userscope.space/platforms/reddit): Free Reddit profile presence check.
 - [Instagram Username Lookup](https://userscope.space/platforms/instagram): Free Instagram handle check.
 - [X Username Lookup](https://userscope.space/platforms/x): Free X (Twitter) handle check.
+- [TikTok Username Lookup](https://userscope.space/platforms/tiktok): Free TikTok handle OSINT check.
+- [Telegram Username Lookup](https://userscope.space/platforms/telegram): Free Telegram handle check.
+- [Steam Username Lookup](https://userscope.space/platforms/steam): Free Steam community profile check.
+- [Twitch Username Lookup](https://userscope.space/platforms/twitch): Free Twitch handle check.
+- [dev.to Username Lookup](https://userscope.space/platforms/dev-to): Free DEV Community profile check.
+- [npm Username Lookup](https://userscope.space/platforms/npm): Free npm author profile check.
+- [PyPI Username Lookup](https://userscope.space/platforms/pypi): Free PyPI author profile check.
 - [What is OSINT?](https://userscope.space/guides/what-is-osint-guide): Foundations of Open Source Intelligence, intelligence cycles, and ethics.
 - [Top OSINT Tools for Researchers](https://userscope.space/guides/top-osint-tools-for-reconnaissance): Comparison of leading intelligence and reconnaissance tools.
 - [Protect Your Digital Footprint](https://userscope.space/guides/protect-digital-identity-footprint): Guide on auditing personal exposure and removing legacy accounts.

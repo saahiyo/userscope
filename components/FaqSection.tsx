@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { springs } from '@/lib/motion';
@@ -8,6 +9,8 @@ import { springs } from '@/lib/motion';
 interface FaqItem {
   question: string;
   answer: string;
+  href?: string;
+  linkLabel?: string;
 }
 
 export const FaqSection: React.FC<{ platformCount: number }> = ({ platformCount }) => {
@@ -45,7 +48,23 @@ export const FaqSection: React.FC<{ platformCount: number }> = ({ platformCount 
     },
     {
       question: 'How is UserScope different from Sherlock or WhatsMyName?',
-      answer: `UserScope runs in the browser with live SSE streaming, visual graphs/timelines, and ${platformCount} listed platforms — no Python install required. Sherlock and WhatsMyName are primarily CLI or dataset-driven tools that run locally.`,
+      answer: `UserScope runs in the browser with live SSE streaming, visual graphs/timelines, and ${platformCount} listed platforms — no Python install required. Sherlock and WhatsMyName are primarily CLI or dataset-driven tools that run locally. See the full comparison guide for details.`,
+      href: '/guides/userscope-vs-sherlock-whatsmyname',
+      linkLabel: 'UserScope vs Sherlock / WhatsMyName',
+    },
+    {
+      question: 'How do I check if a username is taken on multiple sites?',
+      answer:
+        'Enter one handle on the UserScope homepage and run a live scan. Found means a public profile matched; Available/Unclaimed usually means no public profile was confirmed — always verify before registering.',
+      href: '/guides/check-username-availability-across-platforms',
+      linkLabel: 'Username availability guide',
+    },
+    {
+      question: "How do I find someone's social media by username?",
+      answer:
+        'Scan the handle across platforms, open each Found profile, and confirm matches with avatars, bios, and links. Identical usernames alone are leads, not proof of identity.',
+      href: '/guides/find-social-media-profiles-by-username',
+      linkLabel: 'Social media by username guide',
     },
   ];
 
@@ -102,8 +121,16 @@ export const FaqSection: React.FC<{ platformCount: number }> = ({ platformCount 
                     transition={springs.expand}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 sm:px-5 pb-4 pt-1 text-xs text-apple-label-secondary leading-relaxed border-t border-apple-border/50">
+                    <div className="px-4 sm:px-5 pb-4 pt-1 text-xs text-apple-label-secondary leading-relaxed border-t border-apple-border/50 space-y-2">
                       <p>{faq.answer}</p>
+                      {faq.href && faq.linkLabel && (
+                        <Link
+                          href={faq.href}
+                          className="inline-flex text-apple-blue hover:underline font-medium"
+                        >
+                          {faq.linkLabel} →
+                        </Link>
+                      )}
                     </div>
                   </motion.div>
                 )}

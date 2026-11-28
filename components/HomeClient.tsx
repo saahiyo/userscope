@@ -17,6 +17,7 @@ import { FeatureBento } from '@/components/FeatureBento';
 import { WorkflowSteps } from '@/components/WorkflowSteps';
 import { PlatformShowcase } from '@/components/PlatformShowcase';
 import { FaqSection } from '@/components/FaqSection';
+import { GuidesPromo } from '@/components/GuidesPromo';
 import { LandingFooter } from '@/components/LandingFooter';
 import { useTheme } from '@/components/ThemeProvider';
 import { useReducedMotion } from '@/lib/hooks/useReducedMotion';
@@ -530,6 +531,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
               <FeatureBento scanRuleCount={scanRuleCount} />
               <WorkflowSteps scanRuleCount={scanRuleCount} />
               <PlatformShowcase platformCount={platformCount} />
+              <GuidesPromo />
               <FaqSection platformCount={platformCount} />
             </motion.div>
           )}

@@ -127,6 +127,167 @@ export const PLATFORM_SEO_ENRICHMENT: Record<string, PlatformSeoEnrichment> = {
       },
     ],
   },
+  tiktok: {
+    title: 'TikTok Username Lookup — Free OSINT Handle Check',
+    description:
+      'Free TikTok username lookup with UserScope. Check public TikTok handle presence for OSINT or availability, then scan the same username across social and creator platforms.',
+    h1: 'TikTok Username Lookup (OSINT)',
+    intro:
+      'Run a TikTok username lookup with UserScope to verify public handle presence, then pivot the same alias to Instagram, X, Discord, and other creator platforms in one scan.',
+    whyItMatters: [
+      'Creators often reuse TikTok handles on Instagram, Linktree, and YouTube-adjacent pages.',
+      'Brand teams can spot impersonation usernames early across short-form social networks.',
+      'A TikTok hit is a useful pivot for avatar and display-name correlation.',
+    ],
+    extraFaqs: [
+      {
+        q: 'Can I check a TikTok username without a TikTok account?',
+        a: 'UserScope checks public profile endpoints without logging into TikTok. Results reflect what an unauthenticated public request can see.',
+      },
+      {
+        q: 'Does a TikTok username lookup show private videos?',
+        a: 'No. UserScope only verifies public profile presence. Private content is never accessed.',
+      },
+    ],
+  },
+  telegram: {
+    title: 'Telegram Username Lookup — Free OSINT Handle Check',
+    description:
+      'Free Telegram username lookup with UserScope. Verify public Telegram handle or channel-style presence signals, then search the same username across 650+ platforms.',
+    h1: 'Telegram Username Lookup (OSINT)',
+    intro:
+      'Use UserScope for a Telegram username lookup against public handle patterns, then correlate matches on Discord, Reddit, GitHub, and other listed platforms.',
+    whyItMatters: [
+      'Communities often reuse Telegram handles on Discord and Reddit.',
+      'Public @handles are common pivots in OSINT and brand-protection workflows.',
+      'Availability checks help secure a consistent messaging brand before launch.',
+    ],
+    extraFaqs: [
+      {
+        q: 'Can UserScope read Telegram chats or private groups?',
+        a: 'No. Checks are limited to public, unauthenticated username/profile endpoints. Private chats and invite-only groups are out of scope.',
+      },
+      {
+        q: 'Is Telegram username search useful for OSINT?',
+        a: 'Yes for public handles. Confirm every hit manually and combine with other platforms before drawing conclusions.',
+      },
+    ],
+  },
+  steam: {
+    title: 'Steam Username Lookup — Free Gaming OSINT Check',
+    description:
+      'Free Steam username / profile lookup with UserScope. Check public Steam community presence, then scan the same handle across gaming and social platforms.',
+    h1: 'Steam Username Lookup (OSINT)',
+    intro:
+      'Looking up a Steam username? UserScope checks public Steam community profile patterns and lets you expand the same alias to Twitch, Discord, Reddit, and more.',
+    whyItMatters: [
+      'Gamers frequently reuse Steam names on Discord, Twitch, and Reddit.',
+      'Public Steam profiles can corroborate gaming-identity clusters during ethical OSINT.',
+      'Creators and clans can check handle availability before branding a community.',
+    ],
+    extraFaqs: [
+      {
+        q: 'Does Steam username lookup show private inventories?',
+        a: 'No. UserScope only checks public profile presence. Private inventories and friends-only data are not accessed.',
+      },
+      {
+        q: 'Can I search Steam and Discord together?',
+        a: 'Yes. Run a full UserScope scan on the same handle, or open the individual Steam and Discord platform pages for focused checks.',
+      },
+    ],
+  },
+  twitch: {
+    title: 'Twitch Username Lookup — Free OSINT Profile Check',
+    description:
+      'Free Twitch username lookup with UserScope. Verify public Twitch handle presence for OSINT or brand checks, then scan the same username across gaming platforms.',
+    h1: 'Twitch Username Lookup (OSINT)',
+    intro:
+      'Use UserScope for a Twitch username lookup: confirm public channel/handle presence, then correlate with Steam, Discord, YouTube-adjacent creator pages, and social networks.',
+    whyItMatters: [
+      'Streamers often use the same handle on Twitch, Discord, and X.',
+      'Brand protection includes monitoring lookalike Twitch names.',
+      'A Twitch hit is a strong pivot into gaming and creator ecosystems.',
+    ],
+    extraFaqs: [
+      {
+        q: 'Is this a Twitch username availability checker?',
+        a: 'UserScope reports whether a public Twitch profile pattern resolves. Always verify on Twitch before assuming a name is free to register.',
+      },
+      {
+        q: 'Does UserScope access Twitch chat history?',
+        a: 'No. Only public profile presence checks are performed.',
+      },
+    ],
+  },
+  'dev-to': {
+    title: 'dev.to Username Lookup — Free Developer OSINT Check',
+    description:
+      'Free dev.to username lookup with UserScope. Check public DEV Community profile presence, then scan the same handle across GitHub, npm, and social platforms.',
+    h1: 'dev.to Username Lookup (OSINT)',
+    intro:
+      'Run a dev.to username lookup with UserScope to verify a public DEV Community profile, then pivot to GitHub, npm, Hashnode-adjacent developer networks, and social handles.',
+    whyItMatters: [
+      'Developers often mirror blog handles on GitHub and X.',
+      'Public articles and bios are useful corroboration after a profile hit.',
+      'Availability checks help secure a consistent developer brand.',
+    ],
+    extraFaqs: [
+      {
+        q: 'Can I check a DEV Community username without logging in?',
+        a: 'Yes. UserScope checks public profile endpoints without a DEV account.',
+      },
+      {
+        q: 'Should I also check GitHub for the same handle?',
+        a: 'Yes. Reused handles across GitHub and dev.to are common — run a full scan or open both platform pages.',
+      },
+    ],
+  },
+  npm: {
+    title: 'npm Username Lookup — Free Package Author OSINT Check',
+    description:
+      'Free npm username lookup with UserScope. Verify public npm profile presence for package authors, then scan the same handle across GitHub, PyPI, and developer platforms.',
+    h1: 'npm Username Lookup (OSINT)',
+    intro:
+      'Use UserScope for an npm username lookup against public registry profile patterns, then correlate with GitHub, PyPI, and social developer identities.',
+    whyItMatters: [
+      'Package authors often reuse npm names on GitHub and personal sites.',
+      'Brand and security teams monitor typosquat-adjacent naming patterns ethically via public data.',
+      'A confirmed npm profile is a strong developer-ecosystem pivot.',
+    ],
+    extraFaqs: [
+      {
+        q: 'Does npm username lookup show private packages?',
+        a: 'No. UserScope only checks public profile presence on the npm registry.',
+      },
+      {
+        q: 'Can I check npm and GitHub in one scan?',
+        a: 'Yes. Enter the handle on the UserScope homepage to scan the full directory, including npm and GitHub.',
+      },
+    ],
+  },
+  pypi: {
+    title: 'PyPI Username Lookup — Free Python Author OSINT Check',
+    description:
+      'Free PyPI username lookup with UserScope. Check public Python Package Index author/profile presence, then scan the same handle across GitHub and developer platforms.',
+    h1: 'PyPI Username Lookup (OSINT)',
+    intro:
+      'Looking up a PyPI username? UserScope checks public profile patterns on the Python Package Index and helps you pivot the same alias to GitHub, npm, and social developer accounts.',
+    whyItMatters: [
+      'Python maintainers often reuse PyPI names on GitHub.',
+      'Public author pages support ethical supply-chain and identity correlation.',
+      'Availability audits help secure a consistent open-source brand.',
+    ],
+    extraFaqs: [
+      {
+        q: 'Is this a PyPI username availability checker?',
+        a: 'UserScope verifies public profile presence. Confirm registration status on PyPI before assuming a name is free.',
+      },
+      {
+        q: 'Does UserScope download packages during a PyPI lookup?',
+        a: 'No. It only checks public profile/presence endpoints related to the username.',
+      },
+    ],
+  },
 };
 
 export function getPlatformSeoEnrichment(slug: string): PlatformSeoEnrichment | undefined {
