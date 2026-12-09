@@ -490,35 +490,27 @@ export async function runDynamicOsintScan(
   // Single-Platform Scan Mode
   if (targetPlatformSlug) {
     const targetPlatform = getPlatformBySlug(targetPlatformSlug);
+    const lowerSlug = targetPlatformSlug.toLowerCase();
     let matchedProfile: DiscoveredProfile | null = null;
 
-    if (targetPlatform) {
-      const lowerSlug = targetPlatformSlug.toLowerCase();
+    if (lowerSlug === 'github') {
+      matchedProfile = await checkGitHub(cleanUsername, signal);
+    } else if (lowerSlug === 'leetcode') {
+      matchedProfile = await checkLeetCode(cleanUsername, signal);
+    } else if (lowerSlug === 'deviantart') {
+      matchedProfile = await checkDeviantArt(cleanUsername, signal);
+    } else if (lowerSlug === 'duolingo') {
+      matchedProfile = await checkDuolingo(cleanUsername, signal);
+    } else if (lowerSlug === 'chess-com') {
+      matchedProfile = await checkChess(cleanUsername, signal);
+    } else if (lowerSlug === 'pinterest') {
+      matchedProfile = await checkPinterest(cleanUsername, signal);
+    }
 
-      // Check specialized extractors first if applicable
-      if (lowerSlug === 'github') {
-        matchedProfile = await checkGitHub(cleanUsername, signal);
-      } else if (lowerSlug === 'leetcode') {
-        matchedProfile = await checkLeetCode(cleanUsername, signal);
-      } else if (lowerSlug === 'deviantart') {
-        matchedProfile = await checkDeviantArt(cleanUsername, signal);
-      } else if (lowerSlug === 'duolingo') {
-        matchedProfile = await checkDuolingo(cleanUsername, signal);
-      } else if (lowerSlug === 'chess-com') {
-        matchedProfile = await checkChess(cleanUsername, signal);
-      } else if (lowerSlug === 'pinterest') {
-        matchedProfile = await checkPinterest(cleanUsername, signal);
-      }
-
-      // If not specialized or specialized returned null, run WMN platform check
-      if (!signal.aborted && !matchedProfile && targetPlatform.rawItem) {
-        matchedProfile = await checkWmnPlatform(targetPlatform.rawItem, cleanUsername, signal);
-      }
-    } else {
-      // Fallback: search wmn sites data by name/slug
-      const site = (wmnSitesData as any[]).find((s) =>
-        s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').includes(targetPlatformSlug.toLowerCase())
-      );
+    if (!signal.aborted && !matchedProfile) {
+      const site = targetPlatform?.rawItem ?? (!targetPlatform ? (wmnSitesData as any[]).find((s) =>
+        s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').includes(lowerSlug)
+      ) : undefined);
       if (site) {
         matchedProfile = await checkWmnPlatform(site, cleanUsername, signal);
       }
