@@ -21,6 +21,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { springs, microinteractions } from '@/lib/motion';
 import { DiscoveredProfile, SearchStreamEvent } from '@/lib/osint/types';
+import { getBrowserScanUrl } from '@/lib/osint/scanUrl';
 import { PlatformFavicon } from '@/components/PlatformFavicon';
 
 interface PlatformScanFormProps {
@@ -98,8 +99,7 @@ export const PlatformScanForm: React.FC<PlatformScanFormProps> = ({
     const startTime = Date.now();
     let hitProfile: DiscoveredProfile | null = null;
 
-    const streamUrl = `/api/search/stream?username=${encodeURIComponent(q)}&platform=${encodeURIComponent(platformSlug)}`;
-    const eventSource = new EventSource(streamUrl);
+    const eventSource = new EventSource(getBrowserScanUrl(q, platformSlug));
     eventSourceRef.current = eventSource;
 
     eventSource.onmessage = (event) => {

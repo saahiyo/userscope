@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build:api": "tsc -p tsconfig.api.json",
+    "start:api": "node build/scan-api/api/server.js",
     "lint": "next lint"
   },
   "dependencies": {

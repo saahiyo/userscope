@@ -103,6 +103,20 @@ npm run start
 
 ## API Reference
 
+### Run the scan API separately
+
+The standalone API runs on Node.js 20+ without starting Next.js. From the repository root:
+
+```bash
+npm ci
+npm run build:api
+npm run start:api
+curl -N "http://localhost:8787/api/search/stream?username=torvalds&platform=github"
+```
+
+- Set `NEXT_PUBLIC_SCAN_API_ORIGIN=http://localhost:8787` in the frontend's `.env.local` and restart `npm run dev`. In production, set it to the API's HTTPS origin before building Next.js. Both scan forms connect directly to that origin. The old Next.js API URL redirects when an external origin is configured. With the variable unset, Next.js serves the scan itself.
+- Configure `PORT`, `SCAN_API_ALLOWED_ORIGINS` (comma-separated browser origins), and the optional `GITHUB_TOKEN` in the API host's environment. For local use the API defaults to port `8787` and allows `http://localhost:3000`. If the API runs behind a reverse proxy, disable response buffering for the stream. Set `SCAN_API_CLIENT_IP_HEADER` only when the proxy overwrites that header with a single client IP and direct access to the origin is blocked. Rate limits are per API instance.
+
 ### Stream Search
 
 `GET /api/search/stream`

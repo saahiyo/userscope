@@ -12,6 +12,7 @@ import { MasonryGrid } from '@/components/MasonryGrid';
 import { RelationshipGraph } from '@/components/RelationshipGraph';
 import { PresenceTimeline } from '@/components/PresenceTimeline';
 import { DiscoveredProfile, SearchAggregatedSummary, SearchStreamEvent } from '@/lib/osint/types';
+import { getBrowserScanUrl } from '@/lib/osint/scanUrl';
 import { Sparkles, ShieldCheck, Search, ArrowRight, CheckCircle2, Download, ArrowLeft } from 'lucide-react';
 import { FeatureBento } from '@/components/FeatureBento';
 import { WorkflowSteps } from '@/components/WorkflowSteps';
@@ -129,11 +130,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
         totalCount: plat ? 1 : scanRuleCount,
       });
 
-      const streamUrl = plat
-        ? `/api/search/stream?username=${encodeURIComponent(q)}&platform=${encodeURIComponent(plat)}`
-        : `/api/search/stream?username=${encodeURIComponent(q)}`;
-
-      const eventSource = new EventSource(streamUrl);
+      const eventSource = new EventSource(getBrowserScanUrl(q, plat));
       eventSourceRef.current = eventSource;
 
       eventSource.onmessage = (event) => {

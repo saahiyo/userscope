@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "rootDir": ".",
+    "outDir": "build/scan-api",
+    "noEmit": false,
+    "incremental": false
+  },
+  "include": ["api/server.ts"]
+}

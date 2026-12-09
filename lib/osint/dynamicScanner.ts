@@ -1,5 +1,5 @@
 import { DiscoveredProfile, SearchStreamEvent, SearchAggregatedSummary } from './types';
-import { cleanDisplayName, cleanLocation } from '@/lib/utils/text';
+import { cleanDisplayName, cleanLocation } from '../utils/text';
 import { getPlatformBySlug } from './platformDirectory';
 import wmnSitesData from './wmnData.json';
 
@@ -14,7 +14,7 @@ function getRandomUserAgent() {
 }
 
 // 1. Specialized LeetCode GraphQL extractor
-async function checkLeetCode(username: string): Promise<DiscoveredProfile | null> {
+async function checkLeetCode(username: string, signal: AbortSignal): Promise<DiscoveredProfile | null> {
   try {
     const res = await fetch('https://leetcode.com/graphql', {
       method: 'POST',
@@ -35,7 +35,7 @@ async function checkLeetCode(username: string): Promise<DiscoveredProfile | null
           }
         }`
       }),
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
       cache: 'no-store'
     });
 
@@ -65,11 +65,11 @@ async function checkLeetCode(username: string): Promise<DiscoveredProfile | null
 }
 
 // 2. Specialized Duolingo API extractor
-async function checkDuolingo(username: string): Promise<DiscoveredProfile | null> {
+async function checkDuolingo(username: string, signal: AbortSignal): Promise<DiscoveredProfile | null> {
   try {
     const res = await fetch(`https://www.duolingo.com/2017-06-30/users?username=${encodeURIComponent(username)}`, {
       headers: { 'User-Agent': getRandomUserAgent() },
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
       cache: 'no-store'
     });
 
@@ -118,12 +118,12 @@ async function checkDuolingo(username: string): Promise<DiscoveredProfile | null
 }
 
 // 3. Specialized DeviantArt extractor
-async function checkDeviantArt(username: string): Promise<DiscoveredProfile | null> {
+async function checkDeviantArt(username: string, signal: AbortSignal): Promise<DiscoveredProfile | null> {
   try {
     const profileUrl = `https://www.deviantart.com/${encodeURIComponent(username)}`;
     const res = await fetch(profileUrl, {
       headers: { 'User-Agent': getRandomUserAgent() },
-      signal: AbortSignal.timeout(6500),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(6500)]),
       cache: 'no-store'
     });
 
@@ -186,7 +186,7 @@ async function checkDeviantArt(username: string): Promise<DiscoveredProfile | nu
 }
 
 // 4. Specialized GitHub extractor
-async function checkGitHub(username: string): Promise<DiscoveredProfile | null> {
+async function checkGitHub(username: string, signal: AbortSignal): Promise<DiscoveredProfile | null> {
   try {
     const headers: Record<string, string> = {
       'User-Agent': 'OSINT-Recon-Fingerprint',
@@ -200,7 +200,7 @@ async function checkGitHub(username: string): Promise<DiscoveredProfile | null> 
 
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
       headers,
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
       cache: 'no-store'
     });
 
@@ -236,11 +236,11 @@ async function checkGitHub(username: string): Promise<DiscoveredProfile | null> 
 }
 
 // 5. Specialized Chess.com extractor
-async function checkChess(username: string): Promise<DiscoveredProfile | null> {
+async function checkChess(username: string, signal: AbortSignal): Promise<DiscoveredProfile | null> {
   try {
     const res = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(username)}`, {
       headers: { 'User-Agent': getRandomUserAgent() },
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
       cache: 'no-store'
     });
 
@@ -272,7 +272,7 @@ async function checkChess(username: string): Promise<DiscoveredProfile | null> {
 }
 
 // 6. Specialized Pinterest extractor with authentic user avatar
-async function checkPinterest(username: string): Promise<DiscoveredProfile | null> {
+async function checkPinterest(username: string, signal: AbortSignal): Promise<DiscoveredProfile | null> {
   try {
     const profileUrl = `https://www.pinterest.com/${encodeURIComponent(username)}/`;
     const res = await fetch(profileUrl, {
@@ -280,7 +280,7 @@ async function checkPinterest(username: string): Promise<DiscoveredProfile | nul
         'User-Agent': getRandomUserAgent(),
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
       },
-      signal: AbortSignal.timeout(6500),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(6500)]),
       cache: 'no-store'
     });
 
@@ -346,7 +346,7 @@ async function checkPinterest(username: string): Promise<DiscoveredProfile | nul
 }
 
 // 8. Generic WhatsMyName Rule Runner
-async function checkWmnPlatform(site: any, username: string): Promise<DiscoveredProfile | null> {
+async function checkWmnPlatform(site: any, username: string, signal: AbortSignal): Promise<DiscoveredProfile | null> {
   // Skip Pinterest in generic WMN as it is handled by the dedicated high-accuracy extractor
   if (site.name?.toLowerCase() === 'pinterest') return null;
 
@@ -360,7 +360,7 @@ async function checkWmnPlatform(site: any, username: string): Promise<Discovered
         'User-Agent': getRandomUserAgent(),
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
       },
-      signal: AbortSignal.timeout(5500),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(5500)]),
       redirect: 'follow',
       cache: 'no-store'
     });
@@ -411,7 +411,7 @@ async function checkWmnPlatform(site: any, username: string): Promise<Discovered
 export async function runDynamicOsintScan(
   username: string,
   onEvent: (event: SearchStreamEvent) => void,
-  signal?: AbortSignal,
+  signal = new AbortController().signal,
   targetPlatformSlug?: string
 ) {
   const startTime = Date.now();
@@ -434,7 +434,7 @@ export async function runDynamicOsintScan(
   const discoveredMap = new Map<string, DiscoveredProfile>();
 
   const registerHit = (p: DiscoveredProfile, checkedCount: number, totalCount: number) => {
-    if (signal?.aborted) return;
+    if (signal.aborted) return;
     if (discoveredMap.has(p.platform)) return;
     discoveredMap.set(p.platform, p);
 
@@ -485,7 +485,7 @@ export async function runDynamicOsintScan(
     });
   };
 
-  if (signal?.aborted) return;
+  if (signal.aborted) return;
 
   // Single-Platform Scan Mode
   if (targetPlatformSlug) {
@@ -497,22 +497,22 @@ export async function runDynamicOsintScan(
 
       // Check specialized extractors first if applicable
       if (lowerSlug === 'github') {
-        matchedProfile = await checkGitHub(cleanUsername);
+        matchedProfile = await checkGitHub(cleanUsername, signal);
       } else if (lowerSlug === 'leetcode') {
-        matchedProfile = await checkLeetCode(cleanUsername);
+        matchedProfile = await checkLeetCode(cleanUsername, signal);
       } else if (lowerSlug === 'deviantart') {
-        matchedProfile = await checkDeviantArt(cleanUsername);
+        matchedProfile = await checkDeviantArt(cleanUsername, signal);
       } else if (lowerSlug === 'duolingo') {
-        matchedProfile = await checkDuolingo(cleanUsername);
+        matchedProfile = await checkDuolingo(cleanUsername, signal);
       } else if (lowerSlug === 'chess-com') {
-        matchedProfile = await checkChess(cleanUsername);
+        matchedProfile = await checkChess(cleanUsername, signal);
       } else if (lowerSlug === 'pinterest') {
-        matchedProfile = await checkPinterest(cleanUsername);
+        matchedProfile = await checkPinterest(cleanUsername, signal);
       }
 
       // If not specialized or specialized returned null, run WMN platform check
-      if (!matchedProfile && targetPlatform.rawItem) {
-        matchedProfile = await checkWmnPlatform(targetPlatform.rawItem, cleanUsername);
+      if (!signal.aborted && !matchedProfile && targetPlatform.rawItem) {
+        matchedProfile = await checkWmnPlatform(targetPlatform.rawItem, cleanUsername, signal);
       }
     } else {
       // Fallback: search wmn sites data by name/slug
@@ -520,9 +520,11 @@ export async function runDynamicOsintScan(
         s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').includes(targetPlatformSlug.toLowerCase())
       );
       if (site) {
-        matchedProfile = await checkWmnPlatform(site, cleanUsername);
+        matchedProfile = await checkWmnPlatform(site, cleanUsername, signal);
       }
     }
+
+    if (signal.aborted) return;
 
     if (matchedProfile) {
       registerHit(matchedProfile, 1, 1);
@@ -542,16 +544,16 @@ export async function runDynamicOsintScan(
   // Multi-Platform Full Scan Mode (Default)
   // 1. Run high-accuracy specialized extractors in parallel
   const specializedExtractors = [
-    () => checkLeetCode(cleanUsername),
-    () => checkDeviantArt(cleanUsername),
-    () => checkDuolingo(cleanUsername),
-    () => checkGitHub(cleanUsername),
-    () => checkChess(cleanUsername),
-    () => checkPinterest(cleanUsername)
+    () => checkLeetCode(cleanUsername, signal),
+    () => checkDeviantArt(cleanUsername, signal),
+    () => checkDuolingo(cleanUsername, signal),
+    () => checkGitHub(cleanUsername, signal),
+    () => checkChess(cleanUsername, signal),
+    () => checkPinterest(cleanUsername, signal)
   ];
 
   const specResults = await Promise.all(specializedExtractors.map(fn => fn()));
-  if (signal?.aborted) return;
+  if (signal.aborted) return;
 
   specResults.forEach(p => {
     if (p) registerHit(p, 10, wmnSitesData.length);
@@ -566,12 +568,12 @@ export async function runDynamicOsintScan(
 
   async function worker() {
     while (queue.length > 0) {
-      if (signal?.aborted) break;
+      if (signal.aborted) break;
       const site = queue.shift();
       if (!site) break;
 
-      const p = await checkWmnPlatform(site, cleanUsername);
-      if (signal?.aborted) break;
+      const p = await checkWmnPlatform(site, cleanUsername, signal);
+      if (signal.aborted) break;
       checkedCount++;
 
       if (p) {
@@ -591,7 +593,7 @@ export async function runDynamicOsintScan(
 
   await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
-  if (signal?.aborted) return;
+  if (signal.aborted) return;
 
   // Emit final completion
   onEvent({
