@@ -4,13 +4,6 @@ import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react
 import { useSearchParams } from 'next/navigation';
 import { HeaderNav } from '@/components/HeaderNav';
 import { SearchPill } from '@/components/SearchPill';
-import { ScanProgress } from '@/components/ScanProgress';
-import { IdentityOverview } from '@/components/IdentityOverview';
-import { CategoryScopeBar } from '@/components/CategoryScopeBar';
-import { ProfileCard } from '@/components/ProfileCard';
-import { MasonryGrid } from '@/components/MasonryGrid';
-import { RelationshipGraph } from '@/components/RelationshipGraph';
-import { PresenceTimeline } from '@/components/PresenceTimeline';
 import { DiscoveredProfile, SearchAggregatedSummary, SearchStreamEvent } from '@/lib/osint/types';
 import { getBrowserScanUrl } from '@/lib/osint/scanUrl';
 import { Sparkles, ShieldCheck, Search, ArrowRight, CheckCircle2, Download, ArrowLeft } from 'lucide-react';
@@ -25,6 +18,14 @@ import { useReducedMotion } from '@/lib/hooks/useReducedMotion';
 import { motion, AnimatePresence } from 'framer-motion';
 import { springs, microinteractions, easings } from '@/lib/motion';
 import dynamic from 'next/dynamic';
+
+const ScanProgress = dynamic(() => import('@/components/ScanProgress').then(module => module.ScanProgress));
+const IdentityOverview = dynamic(() => import('@/components/IdentityOverview').then(module => module.IdentityOverview));
+const CategoryScopeBar = dynamic(() => import('@/components/CategoryScopeBar').then(module => module.CategoryScopeBar));
+const ProfileCard = dynamic(() => import('@/components/ProfileCard').then(module => module.ProfileCard));
+const MasonryGrid = dynamic(() => import('@/components/MasonryGrid').then(module => module.MasonryGrid));
+const RelationshipGraph = dynamic(() => import('@/components/RelationshipGraph').then(module => module.RelationshipGraph));
+const PresenceTimeline = dynamic(() => import('@/components/PresenceTimeline').then(module => module.PresenceTimeline));
 
 const PatternWaves = dynamic(() => import('@/components/PatternWaves'), {
   ssr: false,
@@ -49,6 +50,19 @@ function SearchParamsSync({ onSearch }: { onSearch: (q: string, platform?: strin
 
 export function HomeClient({ platformCount, scanRuleCount }: { platformCount: number; scanRuleCount: number }) {
   const { isDark } = useTheme();
+  const [animationReady, setAnimationReady] = useState(false);
+
+  useEffect(() => {
+    // Let the search form paint before initializing WebGL.
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => setAnimationReady(true));
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, []);
   const isReducedMotion = useReducedMotion();
   const [query, setQuery] = useState('');
   const [targetPlatform, setTargetPlatform] = useState<string | null>(null);
@@ -274,7 +288,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
           WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 45%, rgba(0, 0, 0, 0.4) 75%, transparent 100%)',
         }}
       >
-        <PatternWaves
+        {animationReady && <PatternWaves
           key={isReducedMotion ? 'reduced' : 'motion'}
           preset="silk"
           color={isDark ? '#ffffff' : '#1d1d1f'}
@@ -288,7 +302,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
           cursorStrength={isReducedMotion ? 0 : 0.6}
           speed={isReducedMotion ? 0 : 0.32}
           scale={1.1}
-        />
+        />}
       </div>
 
       {/* Liquid Glass Header Navigation */}
