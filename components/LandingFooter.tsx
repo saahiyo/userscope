@@ -112,9 +112,12 @@ export const LandingFooter: React.FC<{ platformCount?: number }> = ({ platformCo
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex justify-center pb-4">
+        <div className="flex flex-wrap items-center justify-center gap-3 pb-4">
           <a href="https://toastlaunch.com/products/userscope" data-toastlaunch="userscope">
             <img src="https://toastlaunch.com/badges/live/userscope/light.svg" alt="Featured on ToastLaunch" height="54" className="h-[54px] w-auto" />
+          </a>
+          <a href="https://liftoapp.com/product/userscope" target="_blank" rel="noopener noreferrer">
+            <img src="https://liftoapp.com/badges/featured-light.svg" alt="Featured on Lifto" width="200" height="54" />
           </a>
         </div>
         <div className="pt-6 border-t border-apple-border/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-apple-label-tertiary">

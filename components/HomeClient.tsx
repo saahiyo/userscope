@@ -67,6 +67,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
   const [query, setQuery] = useState('');
   const [targetPlatform, setTargetPlatform] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [scanFailed, setScanFailed] = useState(false);
 
   // Search Results State
   const [searchedQuery, setSearchedQuery] = useState('');
@@ -124,6 +125,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
         eventSourceRef.current.close();
       }
 
+      setScanFailed(false);
       setIsLoading(true);
       setSearchedQuery(q);
       setProfiles([]);
@@ -148,6 +150,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
       eventSourceRef.current = eventSource;
 
       eventSource.onmessage = (event) => {
+        if (eventSourceRef.current !== eventSource) return;
         try {
           const payload: SearchStreamEvent = JSON.parse(event.data);
 
@@ -174,6 +177,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
 
           if (payload.type === 'complete' || payload.type === 'error') {
             eventSource.close();
+            setScanFailed(payload.type === 'error');
             setIsLoading(false);
           }
         } catch (err) {
@@ -182,11 +186,13 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
       };
 
       eventSource.onerror = () => {
+        if (eventSourceRef.current !== eventSource) return;
         eventSource.close();
+        setScanFailed(true);
         setIsLoading(false);
       };
     },
-    [query, isLoading]
+    [query, isLoading, targetPlatform, scanRuleCount]
   );
 
   useEffect(() => {
@@ -200,7 +206,9 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
   const resetSearch = () => {
     if (eventSourceRef.current) {
       eventSourceRef.current.close();
+      eventSourceRef.current = null;
     }
+    setScanFailed(false);
     setIsLoading(false);
     setSearchedQuery('');
     setTargetPlatform(null);
@@ -462,6 +470,16 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
                 </div>
               </div>
 
+              {scanFailed && (
+                <div role="alert" className="rounded-xl border border-apple-border p-4 text-sm text-apple-label">
+                  {profiles.length ? 'Search interrupted. These results are incomplete.' : 'Search failed. No results could be verified.'}
+                  <button type="button" className="ml-3 font-semibold text-apple-blue underline"
+                    onClick={() => startSearch(searchedQuery)}>
+                    Retry search
+                  </button>
+                </div>
+              )}
+              {(!scanFailed || profiles.length > 0) && <>
               {/* Discovered Identity Overview Card */}
               <IdentityOverview
                 summary={summary}
@@ -528,6 +546,7 @@ export function HomeClient({ platformCount, scanRuleCount }: { platformCount: nu
                   )}
                 </div>
               )}
+              </>}
             </motion.div>
           ) : (
             /* Comprehensive Product Landing Sections */

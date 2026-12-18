@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 import { getScanStreamUrl } from '@/lib/osint/scanUrl';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
