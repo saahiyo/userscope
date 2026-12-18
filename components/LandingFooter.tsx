@@ -112,6 +112,11 @@ export const LandingFooter: React.FC<{ platformCount?: number }> = ({ platformCo
         </div>
 
         {/* Bottom Bar */}
+        <div className="flex justify-center pb-4">
+          <a href="https://toastlaunch.com/products/userscope" data-toastlaunch="userscope">
+            <img src="https://toastlaunch.com/badges/live/userscope/light.svg" alt="Featured on ToastLaunch" height="54" className="h-[54px] w-auto" />
+          </a>
+        </div>
         <div className="pt-6 border-t border-apple-border/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-apple-label-tertiary">
           <p>© {new Date().getFullYear()} UserScope. All rights reserved.</p>
           <p>Strictly for ethical reconnaissance, security validation, and identity defense.</p>
